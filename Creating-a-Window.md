@@ -1,22 +1,22 @@
 # Creating a Window
 
-LavaCake proposes its own window manager for Windows OS. 
-To be able to use it you need to include Window.h
+LavaCake use glfw3 as a window manager.
+glfw is wrapped in the Window class : 
 
-and then create a new instance of the Window class using the following command : 
+to create a window use the following command :
 
-`LavaCake::Framework::Window window(title, Xposition, Yposition, width, height);`
+`LavaCake::Framework::Window window(title, width, height);`
 
 * title : the name of your app.
-* Xposition : the position in X of the upper left corner of the app.
-* Yposition : the position in Y of the upper left corner of the app.
 * width : the width of your app.
-* height : the height of your app
+* height : the height of your app.
 
-Then you can call window.show() to print the windows on the screen.
+The windows should open itself after that
 
-To know if your window has been closed by the user you can refer to the window.m_loop parameter.
-m_loop is true when the window is alive, and set to false when the windows is killed.
+To know if your window is still alive call the function window.running().
+this function return true when the window is alive, and false when the windows must be killed.
+
+To refresh the Window call window.updateInput()
 
 A typical code to do a render using the LavaCake window manager should look like this : 
 
@@ -26,13 +26,14 @@ A typical code to do a render using the LavaCake window manager should look like
 
 int main() {
 
-	LavaCake::Framework::Window window("Creating a Window", 0, 0, 500, 500);
-	window.Show();
+	LavaCake::Framework::Window window("Creating a Window", 500, 500);
 
-        //initialization
+        //initialization of the render
 
-	while (window.m_loop) {
-	
+
+	while (window.running()) {
+	window.updateInput();
+
 	//render loop
 
 	}
