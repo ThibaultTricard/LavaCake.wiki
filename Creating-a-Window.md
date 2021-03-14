@@ -28,7 +28,7 @@ int main() {
 
 	LavaCake::Framework::Window window("Creating a Window", 500, 500);
 
-        //initialization of the render
+        //initialization of the renderering
 
 
 	while (window.running()) {
