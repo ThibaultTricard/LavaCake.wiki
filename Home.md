@@ -16,6 +16,7 @@ Although I will try not to break retrocompatibility between version of the frame
 
 This project is a side project of mine and I don't plan on actively provide support for Lavacake.
 
+
 Documentation is not very detailled at the moment, it's on the way.
 
 # Building LavaCake
@@ -24,6 +25,18 @@ To build Lavacake you need to have a recent VulkanSDK installed.
 before building make sure all submodule are up to date.
 
 Then just use CMake
+
+# Compatibility
+
+## Windows
+Lavacake was originaly developped with windows and is fully compatible with it.
+
+## Linux
+LavaCake should be compatible with Linux with it's 1.2 version that is currently under developpement.\
+It is untested at the moment.
+
+## MacOS
+LavaCake is compatible with MacOS and Metal in it's 1.2 version through MoltenVK.
 
 
 
